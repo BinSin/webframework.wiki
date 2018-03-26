@@ -18,6 +18,7 @@ Model-View-Controller의 약자로 어플리케이션을 세가지의 역할로 
 출처: http://tenlie10.tistory.com/2 [게임 개발자 블로그]
 
 
+
 ## Inversion of Control (제어의 역전)
 모든 작업을 사용자가 아닌 famework가 제어한다.
 
@@ -32,3 +33,19 @@ DL을 사용시에는 컨테이너에 대한 종속성이 증가하기 때문에
 
 출처: http://homesi.tistory.com/entry/IoCInversion-of-Control-제어의-역전 [세상의 이치로 바라본다]
 
+
+## 중요
+1. pom.xml 에 의존성 추가
+2. web.xml 에 context 파일의 위치 표시
+3. 한글깨짐 방지는 web.xml에서 방지 설정 해줘야 한다.
+
+## WEB-INF
+1. DB 사용은 WEB-INF 내게 jdbc 연결을 위한 파일 저장
+2. tile 사용은 servlet-context.xml파일에 설정 뒤 template 파일들을 만들 뒤 tile에 위치 넣음
+3. view 폴더 내에 페이지 jsp파일 저장
+
+## Java
+1. model 에 lombok을 사용하여 객체 생성
+2. controller : url 맵핑하여 객체 전해주고 처리된 정보를 다시 보내줌)
+   -> service : controller에서 요구된 서비스를 처리
+   -> dao : db 처리를 담당
