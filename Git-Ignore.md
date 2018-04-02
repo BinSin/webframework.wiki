@@ -1,6 +1,5 @@
 # Spring Git Ignore
 
-## .gitignore
 ### Eclipse ###
 *.pydevproject
 .metadata
@@ -57,8 +56,8 @@ hs_err_pid*
 
 
 
-## cmd 최상위 경로에서
 
+# cmd 최상위 경로에서
 
 git rm -r --cached .
 
