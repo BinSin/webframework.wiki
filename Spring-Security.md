@@ -24,6 +24,16 @@ param-value에
      - authorities, users의 query 입력
 
    *  http -> intercept-url -> form-login
-     - intercept-url 에 access 되는 Role 설정, pattern 설정
-        ex) hasRole("ROLE_ADMIN"),  /admin/**
+     - intercept-url 에 access 되는 Role 설정 : hasRole("ROLE_ADMIN"), pattern 설정 : /admin/**
      - form-login 에 intercept되어 보내질 url 설정
+
+
+## Login
+1. /login, GET -> /login, POST
+2. 에러 시 : /login?error
+3. 로그아웃 시 : /logout, POST -> /logout?logout, GET
+-> POST 부분은 Spring이 알아서 처리해준다
+
+* CSRF 공격 : 토큰을 이용하여 이를 방지한다.
+
+* 로그인 하면 세션ID를 쿠키에 저장
