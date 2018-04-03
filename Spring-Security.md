@@ -26,4 +26,4 @@ param-value에
    *  http -> intercept-url -> form-login
      - intercept-url 에 access 되는 Role 설정, pattern 설정
         ex) hasRole("ROLE_ADMIN"),  /admin/**
-     -
+     - form-login 에 intercept되어 보내질 url 설정
