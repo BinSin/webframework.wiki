@@ -1,0 +1,29 @@
+## pom.xml
+
+1. spring-security-core
+2. spring-security-config
+3. spring-security-web
+추가
+
+## appServlet
+
+security-context 추가
+
+## web.xml
+
+param-value에 
+/WEB-INF/spring/appServlet/security-context.xml 추가
+
+## security-context.xml
+
+1. namespaces에 security 체크
+
+2. sec 에 있는 beans 에 추가
+   * authentication-manager -> authentication-provider -> jdbc-user-service 
+     - jdbc-user-service에서 reference 값으로는 dao-context의 bean id를 입력
+     - authorities, users의 query 입력
+
+   *  http -> intercept-url -> form-login
+     - intercept-url 에 access 되는 Role 설정, pattern 설정
+        ex) hasRole("ROLE_ADMIN"),  /admin/**
+     -
