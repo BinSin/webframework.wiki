@@ -42,6 +42,11 @@ DL을 사용시에는 컨테이너에 대한 종속성이 증가하기 때문에
 출처: http://homesi.tistory.com/entry/IoCInversion-of-Control-제어의-역전 [세상의 이치로 바라본다]
 
 
+## library와 framework의 차이?
+library는 내가 주체, framework은 framework이 주체
+제어의 역전!!!
+
+
 ## 중요
 1. pom.xml 에 의존성 추가
 2. web.xml 에 context 파일의 위치 표시
