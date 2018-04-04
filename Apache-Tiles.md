@@ -9,10 +9,7 @@
 
 
 ## Tile attribute
-1. Header
-2. Menu
-3. Footer
-4. Body
--> 보통 header, menu, footer는 동일하고 body만 바뀜
--> extends attribute를 사용해서 상속 가능
+Header,  Menu, Footer,  Body
+- 보통 header, menu, footer는 동일하고 body만 바뀜
+- extends attribute를 사용해서 상속 가능
 
