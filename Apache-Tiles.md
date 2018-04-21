@@ -7,6 +7,13 @@
 
 * The templates streamline the development of a consistent look and feel across an entire application
 
+## pom.xml
+
+		<dependency>
+			<groupId>org.apache.tiles</groupId>
+			<artifactId>tiles-extras</artifactId>
+			<version>3.0.8</version>
+		</dependency>
 
 ## Tile attribute
 Header,  Menu, Footer,  Body
