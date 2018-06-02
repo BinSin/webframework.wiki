@@ -47,6 +47,7 @@ Annotation 기능 활성화 <p>
 			<props>
 				<prop key="hibernate.dialect">org.hibernate.dialect.MySQL5Dialect</prop>
 				<prop key="hibernate.hbm2ddl.auto">create</prop>
+				<!--  create : 서버 구동 시킬 때마다 테이블 다시 생성, update : 서버 구동 시켜도 테이블 남아 있음 -->
 				<prop key="hibernate.show_sql">true</prop>
 				<prop key="hibernate.format_sql">false</prop>
 			</props>
@@ -81,5 +82,58 @@ IDENTITY : Sequence Table을 만들지 않고 Auto Increment column을 이용하
 
 ## ProductDao.java
 ```
+@EnableTransactionManagement // tx:annotation-driven 이 되지 않을 때 이 annotation을 쓰면 사용할 수 있다.
+@Repository
+@Transactional
+public class ProductDao {
+
+	@Autowired
+	private SessionFactory sessionFactory;
+
+	@SuppressWarnings("unchecked")
+	public List<Product> getProducts() {
+
+		Session session = sessionFactory.getCurrentSession();
+		Query query = session.createQuery("from Product");
+		List<Product> productList = query.list();
+
+		return productList;
+	}
+	
+	public Product getProductById(int id) {
+		Session session = sessionFactory.getCurrentSession();
+		Product product = (Product)session.get(Product.class, id);
+	
+		return product;
+	}
+
+	public void addProduct(Product product) {
+
+		Session session = sessionFactory.getCurrentSession();
+		session.saveOrUpdate(product);
+		session.flush();
+
+	}
+
+	public void deleteProduct(Product product) {
+
+		Session session = sessionFactory.getCurrentSession();
+		session.delete(product);
+		session.flush();
+
+	}
+
+	public void updateProduct(Product product) {
+
+		Session session = sessionFactory.getCurrentSession();
+		session.saveOrUpdate(product);
+		session.flush();
+
+	}
+}
 
 ```
+- select -> query.list()
+- add -> session.save();
+- add / update -> session.saveOrUpdate();
+- delete -> session.delete();
